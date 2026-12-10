@@ -7,7 +7,53 @@
 
 .finale{isolation:isolate;background:radial-gradient(ellipse at 50% 35%,#a52c4c 0%,#861735 48%,#400b20 100%);padding-block:85px 75px;min-height:650px;display:grid;place-items:center}.finale .wrap{z-index:2}.finale .big{color:#ffffff0b}.finale h2{font-size:clamp(52px,8vw,112px)}.finale-art{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}.finale-heart{position:absolute;color:#f3a8bb;opacity:.22;font-family:Georgia,serif;animation:heartfloat 5s ease-in-out infinite alternate}.finale-heart:nth-child(1){left:5%;top:12%;font-size:clamp(80px,15vw,210px);transform:rotate(-20deg)}.finale-heart:nth-child(2){right:5%;top:9%;font-size:clamp(90px,17vw,230px);animation-delay:-2s}.finale-heart:nth-child(3){left:15%;bottom:8%;font-size:75px;animation-delay:-3s}.finale-heart:nth-child(4){right:12%;bottom:12%;font-size:95px;animation-delay:-1s}@keyframes heartfloat{to{translate:0 -18px;rotate:8deg}}.anniversary-cake{width:145px;margin:0 auto 20px;filter:drop-shadow(0 12px 18px #400b2066)}.cake-flame{transform-box:fill-box;transform-origin:center bottom;animation:flicker .8s ease-in-out infinite alternate}@keyframes flicker{to{transform:scale(.75,1.12);opacity:.8}}.finale-confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:3}.finale-confetti .confetti{position:absolute;z-index:auto}.finale .pill{position:relative;z-index:4}@media(max-width:760px){.finale{min-height:560px;padding-block:65px}.anniversary-cake{width:110px}.finale-heart{opacity:.13}}@media(prefers-reduced-motion:reduce){.finale-heart,.cake-flame{animation:none}}
 
-body.welcome-locked{overflow:hidden}body.welcome-locked> :not(#welcomeGate){visibility:hidden}#welcomeGate{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 35%,#a82b50,#400b20 80%);color:#fff8f0;text-align:center;overflow:auto;transition:opacity .65s ease,visibility .65s}#welcomeGate.dismissed{opacity:0;visibility:hidden;pointer-events:none}.welcome-card{position:relative;width:min(580px,100%);padding:clamp(25px,6vw,65px);border:1px solid #f3d5d866;border-radius:24px;background:#400b2033;box-shadow:0 24px 90px #22061455}.welcome-card h1{font:400 clamp(42px,7vw,76px)/1.05 var(--serif);margin:18px 0;color:#fff8f0}.welcome-card p{font:14px/1.7 var(--sans);color:#f3d5d8}.welcome-heart{font-size:52px;color:#f3a9bc;animation:welcomePulse 2s ease-in-out infinite}.welcome-kicker{font:600 11px var(--sans);letter-spacing:.24em;text-transform:uppercase}.welcome-button{border:0;border-radius:99px;background:#fff8f0;color:#861735;padding:17px 28px;font:600 14px var(--sans);cursor:pointer;margin-top:15px}.welcome-button:focus-visible{outline:3px solid #f3a9bc;outline-offset:5px}.welcome-button:hover{background:#f3d5d8}.welcome-card .welcome-note{font-size:11px;opacity:.8}@keyframes welcomePulse{50%{transform:scale(1.12)}}@media(prefers-reduced-motion:reduce){.welcome-heart{animation:none}#welcomeGate{transition:none}}
+body.welcome-locked{overflow:hidden}body.welcome-locked> :not(#welcomeGate){visibility:hidden}#welcomeGate{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 35%,#a82b50,#400b20 80%);color:#fff8f0;text-align:center;overflow:auto;transition:opacity .65s ease,visibility .65s}#welcomeGate.dismissed{opacity:0;visibility:hidden;pointer-events:none}.welcome-card{position:relative;width:min(580px,100%);padding:clamp(25px,6vw,65px);border:1px solid #f3d5d866;border-radius:24px;background:#400b2033;box-shadow:0 24px 90px #22061455}.welcome-card h1{font:400 clamp(42px,7vw,76px)/1.05 var(--serif);margin:18px 0;color:#fff8f0}.welcome-card p{font:14px/1.7 var(--sans);color:#f3d5d8}.welcome-heart{font-size:52px;color:#f3a9bc;animation:welcomePulse 2s ease-in-out infinite}.welcome-kicker{font:600 11px var(--sans);letter-spacing:.24em;text-transform:uppercase}.welcome-button{border:0;border-radius:99px;background:#fff8f0;color:#861735;padding:17px 28px;font:600 14px var(--sans);cursor:pointer;margin-top:15px}.welcome-button:focus-visible{outline:3px solid #f3a9bc;outline-offset:5px}.welcome-button:hover{background:#f3d5d8}.welcome-card .welcome-note{font-size:11px;opacity:.8; display: none;}@keyframes welcomePulse{50%{transform:scale(1.12)}}@media(prefers-reduced-motion:reduce){.welcome-heart{animation:none}#welcomeGate{transition:none}}
+
+/* Welcome button attraction animation */
+#welcomeOpen {
+    position: relative;
+    animation: welcomeButtonBlink 1.5s ease-in-out infinite;
+    transition: background 0.3s ease;
+    font-weight: 700;
+}
+
+@keyframes welcomeButtonBlink {
+    0%, 100% {
+        transform: scale(1);
+        background: #fff8f0;
+        color: #861735;
+        box-shadow: 0 0 10px rgba(255, 182, 193, 0.4);
+    }
+
+    50% {
+        transform: scale(1.08);
+        background: #ffc4d5;
+        color: #861735;
+        box-shadow: 0 0 25px #ff8fab,
+                    0 0 45px rgba(255, 143, 171, 0.6);
+    }
+}
+
+#welcomeOpen:hover {
+    animation-play-state: paused;
+    background: #ffffff;
+    box-shadow: 0 0 30px #ff8fab;
+}
+
+#welcomeOpen:active {
+    transform: scale(0.95);
+}
+
+#welcomeOpen:disabled {
+    animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #welcomeOpen {
+        animation: none;
+    }
+}
+
 </style></head><body class="welcome-locked"><div id="welcomeGate" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle"><div class="welcome-card"><div class="welcome-heart" aria-hidden="true">♥</div><div class="welcome-kicker">A special surprise from Team Aria</div><h1 id="welcomeTitle">Ten years.<br><em>One beautiful journey.</em></h1><p>For Krish Sir &amp; Ma’am, with our warmest wishes.</p><button type="button" class="welcome-button" id="welcomeOpen">Open your surprise &nbsp; ♫</button><p class="welcome-note">Turn up your sound for the full experience.</p></div></div><canvas id="petals" aria-hidden="true"></canvas><div class="progress" id="progress"></div><header class="wrap"><nav class="nav" aria-label="Main navigation"><a class="brand" href="#top">aria<span style="color:#b82c50">.</span><small>TEAM CELEBRATION</small></a><div class="links"><a href="#story">The milestone</a><a href="#memories">Memories</a><a href="#wishes">Our wishes</a><button class="music" id="music" aria-label="Play music" aria-pressed="false">♫</button></div></nav></header><audio id="audio" src="music/anniversary.mp3" loop preload="none"></audio><main id="top">
 <section class="wrap hero"><div class="hero-copy"><div class="eyebrow">A decade of togetherness</div><h1>Ten years.<em>One love.</em></h1><p>Happy 10th wedding anniversary, Krish Sir and Ma’am. From all of us at Aria Telecom Solution, here’s to a beautiful milestone and many more years of happiness together.</p><a class="pill" href="#story">Celebrate with us <span aria-hidden="true">↘</span></a></div><div class="portrait"><div class="portrait-image"><img src="img/photo1.jpeg" alt="Krish Sir and Ma’am" fetchpriority="high"></div><div class="stamp"><b>10</b>YEARS<br>TOGETHER</div><div class="photo-caption">01 / A love worth celebrating</div></div></section>
 <div class="ribbon"><span>Ten beautiful years</span><span>✳</span><span>Countless little moments</span><span>✳</span><span>One wonderful journey</span></div>
